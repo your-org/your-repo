@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-text-primary: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-text-secondary: #cbd5e1;
+  --color-brand-400: #818cf8;
+  --color-brand-600: #4f46e5;
+  --surface-1: #0f172a;
+  --surface-2: #1e293b;
+  --surface-3: #334155;
+  --surface-4: #475569;
+}
+
+body {
+  background-color: var(--surface-1);
+  color: var(--color-text-primary);
+}
+
+/*
+ * Pre-hydration sidebar stability (TEAM-1052).
+ *
+ * The anti-flash inline script in layout.tsx <head> sets data-sidebar on
+ * <html> synchronously from localStorage BEFORE React mounts.
+ *
+ * These CSS rules consume that attribute immediately — keeping the sidebar
+ * width stable between the script running and React's first paint. Without
+ * these rules, the sidebar could briefly flash at the wrong width.
+ *
+ * Previously this attribute was "dead code" (set in layout.tsx but never
+ * read by any CSS selector or component). These rules complete the circuit.
+ */
+[data-sidebar='collapsed'] aside {
+  width: 4rem; /* w-16 */
+}
+
+[data-sidebar='expanded'] aside {
+  width: 16rem; /* w-64 */
+}
